@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Nexus AI - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#39393b",
+                    "primary-container": "#4b8eff",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary-fixed-variant": "#004f54",
+                    "surface-tint": "#adc6ff",
+                    "tertiary": "#ffb595",
+                    "primary": "#adc6ff",
+                    "surface-container-highest": "#353437",
+                    "surface-container-lowest": "#0e0e10",
+                    "on-surface": "#e5e1e4",
+                    "outline-variant": "#414755",
+                    "tertiary-container": "#ef6719",
+                    "on-tertiary-container": "#4c1a00",
+                    "secondary-fixed": "#7df4ff",
+                    "surface": "#131315",
+                    "tertiary-fixed-dim": "#ffb595",
+                    "error": "#ffb4ab",
+                    "on-primary-fixed": "#001a41",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#351000",
+                    "on-secondary-container": "#00686f",
+                    "on-background": "#e5e1e4",
+                    "on-tertiary": "#571e00",
+                    "on-primary-fixed-variant": "#004493",
+                    "secondary": "#d3fbff",
+                    "on-primary": "#002e69",
+                    "surface-container-low": "#1b1b1d",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-container": "#201f21",
+                    "surface-variant": "#353437",
+                    "on-surface-variant": "#c1c6d7",
+                    "inverse-surface": "#e5e1e4",
+                    "primary-fixed-dim": "#adc6ff",
+                    "outline": "#8b90a0",
+                    "on-secondary": "#00363a",
+                    "secondary-fixed-dim": "#00dbe9",
+                    "inverse-on-surface": "#303032",
+                    "secondary-container": "#00eefc",
+                    "surface-dim": "#131315",
+                    "on-tertiary-fixed-variant": "#7c2e00",
+                    "surface-container-high": "#2a2a2c",
+                    "on-secondary-fixed": "#002022",
+                    "inverse-primary": "#005bc1",
+                    "on-primary-container": "#00285c",
+                    "background": "#131315"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-md": ["Geist"],
+                    "code-sm": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "code-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0B;
+            color: #e5e1e4;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #adc6ff;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(173, 198, 255, 0.4);
+        }
+        .custom-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #adc6ff;
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4b8eff;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-xl text-primary flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-40 border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined scale-95 active:opacity-80 transition-all hover:bg-surface-bright/20 p-2 rounded-full">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nexus AI</h1>
+</div>
+<button class="material-symbols-outlined scale-95 active:opacity-80 transition-all hover:bg-surface-bright/20 p-2 rounded-full">settings_suggest</button>
+</header>
+<!-- Main Content Area -->
+<main class="pt-24 pb-32 px-margin-mobile max-w-[600px] mx-auto min-h-screen">
+<!-- Account Section -->
+<section class="mb-lg">
+<h2 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-md">Account</h2>
+<div class="glass-card rounded-xl p-md flex items-center gap-md">
+<div class="relative">
+<img alt="User Profile" class="w-16 h-16 rounded-full object-cover border-2 border-primary/30" data-alt="A high-end cinematic close-up portrait of a professional individual with a futuristic tech-aesthetic. The lighting is moody with soft cyan and electric blue rim lights reflecting off the skin. The background is a dark, blurred high-tech lab with glowing data screens. The overall mood is sophisticated and intelligent, matching a premium dark mode AI interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQDOrVyl3j7NUk4Zx9dmT7UZnPdNVUj-Zue_UjOZcHBOdauVeIhaHHbah7NZ2WgwTG_Y4feFKjSc1Aac_CBTISq851M3RprwofbCRtjzOnjekexCIp0j93s8pb1TOZGdDO1UVZ6ReaBJkJtpz66XG-XKllZDiPawNjjMWloTxAx4CK2Np11C_25jMHf1pv3WUU7ZZoqs0JIqvcPNPinjuxT2BY7_9FT1LC15W4puFO5wDiRYuEfiqpd10pfIxQqNO7OAYSJoY13DQ"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary rounded-full border-2 border-surface"></div>
+</div>
+<div class="flex-1">
+<p class="font-headline-md text-body-lg font-semibold text-on-surface">Alex Chen</p>
+<p class="font-body-sm text-on-surface-variant">alex.chen@nexusai.io</p>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">edit</button>
+</div>
+</section>
+<!-- AI Configuration Section -->
+<section class="mb-lg">
+<h2 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-md">AI Configuration</h2>
+<div class="glass-card rounded-xl p-md space-y-lg">
+<!-- Model Selection -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                        PREFERRED MODEL
+                    </label>
+<div class="grid grid-cols-2 gap-sm">
+<button class="flex items-center justify-between p-sm rounded-lg bg-primary-container/20 border border-primary/40 text-primary">
+<span class="font-body-sm font-semibold">GPT-4 Turbo</span>
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-sm rounded-lg bg-surface-variant/30 border border-transparent text-on-surface-variant hover:bg-surface-variant/50 transition-all">
+<span class="font-body-sm">Claude 3.5</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Temperature Slider -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">thermostat</span>
+                            CREATIVITY (TEMP)
+                        </label>
+<span class="text-primary font-code-sm" id="temp-value">0.7</span>
+</div>
+<input class="w-full h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer custom-slider" max="1" min="0" oninput="document.getElementById('temp-value').innerText = this.value" step="0.1" type="range" value="0.7"/>
+<div class="flex justify-between font-label-md text-[10px] text-outline">
+<span>PRECISE</span>
+<span>BALANCED</span>
+<span>CREATIVE</span>
+</div>
+</div>
+<!-- Context Window -->
+<div class="flex items-center justify-between py-xs">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">history_edu</span>
+<div>
+<p class="font-body-md">Extended Context</p>
+<p class="font-label-md text-outline">Up to 128k tokens</p>
+</div>
+</div>
+<div class="relative inline-block w-10 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-on-surface-variant appearance-none cursor-pointer transition-transform duration-200 ease-in border-0" id="toggle-context" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200 ease-in" for="toggle-context">
+<span class="toggle-dot"></span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Appearance Section -->
+<section class="mb-lg">
+<h2 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-md">Appearance</h2>
+<div class="glass-card rounded-xl overflow-hidden divide-y divide-outline-variant/10">
+<!-- Dark Mode -->
+<div class="flex items-center justify-between p-md hover:bg-surface-bright/10 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">dark_mode</span>
+<p class="font-body-md">Dark Appearance</p>
+</div>
+<div class="relative inline-block w-10 h-5 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-on-surface-variant border-0 appearance-none cursor-pointer transition-transform duration-200 ease-in" id="dark-toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200 ease-in" for="dark-toggle"></label>
+</div>
+</div>
+<!-- Font Size -->
+<div class="flex items-center justify-between p-md hover:bg-surface-bright/10 transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">format_size</span>
+<p class="font-body-md">Font Size</p>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="font-body-sm">Medium</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Glassmorphism Intensity -->
+<div class="flex items-center justify-between p-md hover:bg-surface-bright/10 transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">blur_on</span>
+<p class="font-body-md">Glass Effects</p>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="font-body-sm">Standard</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Security & Danger Zone -->
+<section class="mb-lg">
+<div class="glass-card rounded-xl overflow-hidden divide-y divide-outline-variant/10 border-error/10">
+<div class="flex items-center justify-between p-md hover:bg-surface-bright/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">lock</span>
+<p class="font-body-md">Privacy &amp; Data</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-md hover:bg-error/5 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md text-error">
+<span class="material-symbols-outlined">logout</span>
+<p class="font-body-md">Sign Out</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-8 px-4 bg-surface-container-low/90 backdrop-blur-2xl border-t border-outline-variant/10 shadow-lg z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-md text-label-md">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary-fixed rounded-xl px-4 py-1 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the model toggle buttons
+        const modelButtons = document.querySelectorAll('section:nth-child(2) .grid button');
+        modelButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modelButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container/20', 'border-primary/40', 'text-primary');
+                    b.classList.add('bg-surface-variant/30', 'border-transparent', 'text-on-surface-variant');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if (icon) icon.innerText = 'chevron_right';
+                });
+                btn.classList.add('bg-primary-container/20', 'border-primary/40', 'text-primary');
+                btn.classList.remove('bg-surface-variant/30', 'border-transparent', 'text-on-surface-variant');
+                btn.querySelector('.material-symbols-outlined').innerText = 'check_circle';
+            });
+        });
+
+        // Simple vibration/feedback simulator for toggles
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', () => {
+                // Mock haptic feel
+                toggle.parentElement.classList.add('scale-105');
+                setTimeout(() => toggle.parentElement.classList.remove('scale-105'), 100);
+            });
+        });
+    </script>
+</body></html>

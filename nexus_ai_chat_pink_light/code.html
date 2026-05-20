@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Nexus AI | Lumina Neural</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#5b3f43",
+                        "primary": "#b80049",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#ffd9de",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-fixed-dim": "#f9abff",
+                        "secondary-fixed-dim": "#44d8f1",
+                        "secondary-container": "#58e6ff",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed-dim": "#ffb2be",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "outline": "#8f6f73",
+                        "on-tertiary-fixed-variant": "#7b008f",
+                        "on-primary-fixed-variant": "#900038",
+                        "on-error": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "tertiary": "#9721ac",
+                        "surface-tint": "#bc004b",
+                        "secondary-fixed": "#a1efff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#b80049",
+                        "inverse-primary": "#ffb2be",
+                        "on-tertiary-fixed": "#35003f",
+                        "on-secondary-container": "#006573",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-fixed": "#400014",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#ffd6fe",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#006876",
+                        "on-secondary-fixed": "#001f25",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#e4bdc2",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "tertiary-container": "#b441c7",
+                        "on-surface": "#191c1d",
+                        "on-primary-container": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "surface-dim": "#d9dadb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-bubble {
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(243, 244, 245, 0.8);
+        }
+        .ai-gradient-bg {
+            background: radial-gradient(circle at top right, rgba(184, 0, 73, 0.03), transparent);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e4bdc2;
+            border-radius: 10px;
+        }
+        .drawer-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-xl text-primary docked full-width top-0 z-40 border-b border-outline-variant/30 fixed w-full h-16 flex justify-between items-center px-margin-mobile">
+<button class="hover:bg-primary-fixed scale-95 active:opacity-80 transition-all p-2 rounded-full flex items-center justify-center text-on-surface" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nexus AI</h1>
+<button class="hover:bg-primary-fixed scale-95 active:opacity-80 transition-all p-2 rounded-full flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+</header>
+<!-- NavigationDrawer Overlay -->
+<div class="fixed inset-0 bg-black/20 z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<!-- NavigationDrawer -->
+<aside class="fixed top-0 left-0 h-full w-80 bg-surface-container shadow-2xl z-50 flex flex-col py-lg px-md -translate-x-full drawer-transition" id="main-drawer">
+<div class="flex items-center gap-md mb-xl px-2">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-1CqtrhbEcL16ndX_bzTjYoNNuRRY7Cv6GYM3ZsamEsL7fZgtUfkiOwpVgE5saYMjhEa3Ogccc7Njhsfh7jd-D1SHqXkEMrhLFJ5UpMdFLlqUePwOpopv8q7AmXwU6eG-IztWUSQANb07nkg0EMsK-TiknnlZU1bq1sKMeXsX-fmv_aVkF7gcg2LkMOmuF_fcyTntdJipYPtkCbCmW1qNunKH2nOhFE0d_BEj8vRBYd-KuxwuiW12gdW6Xr-7MvyjJh4a963yMw8"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold text-on-surface">Power User</span>
+<span class="font-label-mono text-[10px] text-primary uppercase tracking-widest">Pro Plan</span>
+</div>
+</div>
+<nav class="flex-1 space-y-2 overflow-y-auto custom-scrollbar">
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl text-primary bg-primary-fixed/50 border-l-4 border-primary transition-colors duration-200">
+<span class="material-symbols-outlined">add</span>
+<span class="font-body-sm font-semibold">New Chat</span>
+</button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-body-sm font-semibold">Recent Threads</span>
+</button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-body-sm font-semibold">Saved Prompts</span>
+</button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant transition-colors duration-200">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-body-sm font-semibold">Archive</span>
+</button>
+</nav>
+<div class="pt-lg border-t border-outline-variant px-2">
+<span class="font-label-mono text-outline">v2.4.0</span>
+</div>
+</aside>
+<!-- Main Chat Canvas -->
+<main class="h-screen pt-16 pb-32 overflow-y-auto custom-scrollbar bg-white ai-gradient-bg px-4 md:px-0">
+<div class="max-w-[600px] mx-auto space-y-lg py-lg">
+<!-- AI Welcome Message -->
+<div class="flex flex-col gap-sm">
+<div class="glass-bubble p-md rounded-xl rounded-bl-none text-on-surface max-w-[85%] self-start shadow-sm">
+<p class="font-body-md text-body-md">Hello! I am Nexus AI. How can I assist your workflow today? I can help with coding, analysis, or creative writing.</p>
+</div>
+<div class="flex gap-xs flex-wrap mt-2">
+<button class="px-sm py-1 rounded-full border border-outline-variant text-on-surface-variant text-body-sm hover:border-primary hover:text-primary hover:bg-primary-fixed/30 transition-colors bg-white/60">Suggested: Analyze Code</button>
+<button class="px-sm py-1 rounded-full border border-outline-variant text-on-surface-variant text-body-sm hover:border-primary hover:text-primary hover:bg-primary-fixed/30 transition-colors bg-white/60">Suggested: Write an Email</button>
+</div>
+</div>
+<!-- User Message -->
+<div class="bg-primary text-on-primary p-md rounded-xl rounded-br-none max-w-[85%] self-end ml-auto shadow-md">
+<p class="font-body-md text-body-md">Can you show me a simple JavaScript example of a fetch request with async/await?</p>
+</div>
+<!-- AI Response with Code Block -->
+<div class="flex flex-col gap-sm">
+<div class="glass-bubble p-md rounded-xl rounded-bl-none text-on-surface max-w-[95%] self-start shadow-sm">
+<p class="font-body-md text-body-md mb-md">Certainly! Here's a clean implementation of a data fetcher using modern JavaScript syntax:</p>
+<div class="bg-[#1e1e1e] rounded-lg overflow-hidden border border-outline-variant/30 relative group">
+<div class="flex justify-between items-center bg-[#2d2d2d] px-md py-1 border-b border-white/5">
+<span class="text-[10px] font-label-mono text-outline-variant uppercase">javascript</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-white/10 rounded flex items-center text-white/70">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<pre class="p-md font-label-mono text-label-mono text-secondary-fixed-dim overflow-x-auto custom-scrollbar"><code>async function fetchData(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Fetch failed:", error);
+  }
+}
+
+// Usage
+fetchData('https://api.example.com/data')
+  .then(data =&gt; console.log(data));</code></pre>
+</div>
+<p class="font-body-md text-body-md mt-md">This structure ensures you handle both HTTP errors and network failures gracefully.</p>
+</div>
+</div>
+<!-- More AI Content for Scroll Testing -->
+<div class="flex flex-col gap-sm opacity-40">
+<div class="glass-bubble p-md rounded-xl rounded-bl-none text-on-surface max-w-[85%] self-start">
+<p class="font-body-md text-body-md italic">Awaiting your next command...</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Input Area -->
+<div class="fixed bottom-16 md:bottom-20 left-0 w-full bg-white/80 backdrop-blur-2xl px-4 py-4 z-40 border-t border-outline-variant/30">
+<div class="max-w-[600px] mx-auto flex items-end gap-sm">
+<button class="p-2 text-outline hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<div class="flex-1 bg-surface-container-low rounded-2xl px-4 py-2 border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline font-body-md py-1 resize-none custom-scrollbar" placeholder="Ask anything..." rows="1"></textarea>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-white/80 backdrop-blur-2xl z-50 border-t border-outline-variant/30 shadow-lg h-16">
+<div class="flex flex-col items-center justify-center text-primary rounded-xl px-4 py-1 scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-body-sm font-semibold">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-sm font-semibold">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-sm font-semibold">Profile</span>
+</div>
+</nav>
+<script>
+    function toggleDrawer() {
+        const drawer = document.getElementById('main-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const isOpen = drawer.classList.contains('translate-x-0');
+
+        if (isOpen) {
+            drawer.classList.remove('translate-x-0');
+            drawer.classList.add('-translate-x-full');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100');
+        } else {
+            drawer.classList.add('translate-x-0');
+            drawer.classList.remove('-translate-x-full');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100');
+        }
+    }
+
+    // Auto-expanding textarea logic
+    const tx = document.getElementsByTagName("textarea");
+    for (let i = 0; i < tx.length; i++) {
+        tx[i].setAttribute("style", "height:" + (tx[i].scrollHeight) + "px;overflow-y:hidden;");
+        tx[i].addEventListener("input", OnInput, false);
+    }
+
+    function OnInput() {
+        this.style.height = 0;
+        this.style.height = (this.scrollHeight) + "px";
+        if (this.scrollHeight > 150) {
+            this.style.overflowY = "scroll";
+            this.style.height = "150px";
+        } else {
+            this.style.overflowY = "hidden";
+        }
+    }
+</script>
+</body></html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Nexus AI | Intelligent Conversation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#39393b",
+                        "primary-container": "#4b8eff",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary-fixed-variant": "#004f54",
+                        "surface-tint": "#adc6ff",
+                        "tertiary": "#ffb595",
+                        "primary": "#adc6ff",
+                        "surface-container-highest": "#353437",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-surface": "#e5e1e4",
+                        "outline-variant": "#414755",
+                        "tertiary-container": "#ef6719",
+                        "on-tertiary-container": "#4c1a00",
+                        "secondary-fixed": "#7df4ff",
+                        "surface": "#131315",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#001a41",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#351000",
+                        "on-secondary-container": "#00686f",
+                        "on-background": "#e5e1e4",
+                        "on-tertiary": "#571e00",
+                        "on-primary-fixed-variant": "#004493",
+                        "secondary": "#d3fbff",
+                        "on-primary": "#002e69",
+                        "surface-container-low": "#1b1b1d",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdbcc",
+                        "surface-container": "#201f21",
+                        "surface-variant": "#353437",
+                        "on-surface-variant": "#c1c6d7",
+                        "inverse-surface": "#e5e1e4",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline": "#8b90a0",
+                        "on-secondary": "#00363a",
+                        "secondary-fixed-dim": "#00dbe9",
+                        "inverse-on-surface": "#303032",
+                        "secondary-container": "#00eefc",
+                        "surface-dim": "#131315",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "surface-container-high": "#2a2a2c",
+                        "on-secondary-fixed": "#002022",
+                        "inverse-primary": "#005bc1",
+                        "on-primary-container": "#00285c",
+                        "background": "#131315"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Geist"],
+                        "code-sm": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "code-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-bubble {
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .ai-gradient-bg {
+            background: radial-gradient(circle at top left, rgba(173, 198, 255, 0.1), transparent);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #414755;
+            border-radius: 10px;
+        }
+        .drawer-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-hidden dark">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-xl text-primary docked full-width top-0 z-40 border-b border-outline-variant/10 fixed w-full h-16 flex justify-between items-center px-margin-mobile">
+<button class="hover:bg-surface-bright/20 scale-95 active:opacity-80 transition-all p-2 rounded-full flex items-center justify-center" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nexus AI</h1>
+<button class="hover:bg-surface-bright/20 scale-95 active:opacity-80 transition-all p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+</header>
+<!-- NavigationDrawer Overlay -->
+<div class="fixed inset-0 bg-black/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<!-- NavigationDrawer -->
+<aside class="fixed top-0 left-0 h-full w-80 bg-surface-container-low shadow-xl z-50 flex flex-col py-lg px-md -translate-x-full drawer-transition" id="main-drawer">
+<div class="flex items-center gap-md mb-xl px-2">
+<div class="w-12 h-12 rounded-full bg-primary-container/30 flex items-center justify-center border border-primary/20 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-1CqtrhbEcL16ndX_bzTjYoNNuRRY7Cv6GYM3ZsamEsL7fZgtUfkiOwpVgE5saYMjhEa3Ogccc7Njhsfh7jd-D1SHqXkEMrhLFJ5UpMdFLlqUePwOpopv8q7AmXwU6eG-IztWUSQANb07nkg0EMsK-TiknnlZU1bq1sKMeXsX-fmv_aVkF7gcg2LkMOmuF_fcyTntdJipYPtkCbCmW1qNunKH2nOhFE0d_BEj8vRBYd-KuxwuiW12gdW6Xr-7MvyjJh4a963yMw8"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-bold text-on-surface">Power User</span>
+<span class="font-label-md text-label-md text-primary">Pro Plan</span>
+</div>
+</div>
+<nav class="flex-1 space-y-2 overflow-y-auto custom-scrollbar">
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-lg text-primary bg-surface-bright border-l-4 border-primary transition-colors duration-200">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-md text-label-md">New Chat</span>
+</button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">Recent Threads</span>
+</button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-md text-label-md">Saved Prompts</span>
+</button>
+<button class="w-full flex items-center gap-md px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 transition-colors duration-200">
+<span class="material-symbols-outlined">archive</span>
+<span class="font-label-md text-label-md">Archive</span>
+</button>
+</nav>
+<div class="pt-lg border-t border-outline-variant/20 px-2">
+<span class="font-label-md text-label-md text-outline">v2.4.0</span>
+</div>
+</aside>
+<!-- Main Chat Canvas -->
+<main class="h-screen pt-16 pb-32 overflow-y-auto custom-scrollbar ai-gradient-bg px-4 md:px-0">
+<div class="max-w-[600px] mx-auto space-y-lg py-lg">
+<!-- AI Welcome Message -->
+<div class="flex flex-col gap-sm">
+<div class="glass-bubble p-md rounded-xl rounded-bl-none text-on-surface max-w-[85%] self-start">
+<p class="font-body-md text-body-md">Hello! I am Nexus AI. How can I assist your workflow today? I can help with coding, analysis, or creative writing.</p>
+</div>
+<div class="flex gap-xs flex-wrap mt-2">
+<button class="px-sm py-1 rounded-full border border-outline-variant text-on-surface-variant text-label-md hover:border-primary hover:text-primary transition-colors bg-surface/40">Suggested: Analyze Code</button>
+<button class="px-sm py-1 rounded-full border border-outline-variant text-on-surface-variant text-label-md hover:border-primary hover:text-primary transition-colors bg-surface/40">Suggested: Write an Email</button>
+</div>
+</div>
+<!-- User Message -->
+<div class="bg-primary-container text-on-primary-container p-md rounded-xl rounded-br-none max-w-[85%] self-end ml-auto shadow-lg">
+<p class="font-body-md text-body-md">Can you show me a simple JavaScript example of a fetch request with async/await?</p>
+</div>
+<!-- AI Response with Code Block -->
+<div class="flex flex-col gap-sm">
+<div class="glass-bubble p-md rounded-xl rounded-bl-none text-on-surface max-w-[95%] self-start">
+<p class="font-body-md text-body-md mb-md">Certainly! Here's a clean implementation of a data fetcher using modern JavaScript syntax:</p>
+<div class="bg-black rounded-lg overflow-hidden border border-outline-variant/30 relative group">
+<div class="flex justify-between items-center bg-surface-container-highest/50 px-md py-1 border-b border-outline-variant/30">
+<span class="text-xs font-label-md text-outline">javascript</span>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-surface-bright/50 rounded flex items-center">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<pre class="p-md font-code-sm text-code-sm text-secondary overflow-x-auto custom-scrollbar"><code>async function fetchData(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Fetch failed:", error);
+  }
+}
+
+// Usage
+fetchData('https://api.example.com/data')
+  .then(data =&gt; console.log(data));</code></pre>
+</div>
+<p class="font-body-md text-body-md mt-md">This structure ensures you handle both HTTP errors and network failures gracefully.</p>
+</div>
+</div>
+<!-- More AI Content for Scroll Testing -->
+<div class="flex flex-col gap-sm opacity-60">
+<div class="glass-bubble p-md rounded-xl rounded-bl-none text-on-surface max-w-[85%] self-start">
+<p class="font-body-md text-body-md italic">Awaiting your next command...</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Input Area -->
+<div class="fixed bottom-16 md:bottom-20 left-0 w-full bg-surface-container-low/90 backdrop-blur-2xl px-4 py-4 z-40 border-t border-outline-variant/10">
+<div class="max-w-[600px] mx-auto flex items-end gap-sm">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<div class="flex-1 bg-surface-bright/30 rounded-2xl px-4 py-2 border border-outline-variant/20 focus-within:border-primary/50 transition-colors">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline font-body-md py-1 resize-none custom-scrollbar" placeholder="Ask anything..." rows="1"></textarea>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 bg-surface-container-low/90 backdrop-blur-2xl z-50 border-t border-outline-variant/10 shadow-lg h-16">
+<div class="flex flex-col items-center justify-center bg-primary-container/20 text-primary-fixed rounded-xl px-4 py-1 scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-label-md text-label-md">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('main-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isOpen = drawer.classList.contains('translate-x-0');
+
+            if (isOpen) {
+                drawer.classList.remove('translate-x-0');
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100');
+            } else {
+                drawer.classList.add('translate-x-0');
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            }
+        }
+
+        // Auto-expanding textarea logic
+        const tx = document.getElementsByTagName("textarea");
+        for (let i = 0; i < tx.length; i++) {
+            tx[i].setAttribute("style", "height:" + (tx[i].scrollHeight) + "px;overflow-y:hidden;");
+            tx[i].addEventListener("input", OnInput, false);
+        }
+
+        function OnInput() {
+            this.style.height = 0;
+            this.style.height = (this.scrollHeight) + "px";
+            if (this.scrollHeight > 150) {
+                this.style.overflowY = "scroll";
+                this.style.height = "150px";
+            } else {
+                this.style.overflowY = "hidden";
+            }
+        }
+    </script>
+</body></html>

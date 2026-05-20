@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Nexus AI - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#5b3f43",
+                    "primary": "#b80049",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-fixed": "#ffd9de",
+                    "surface": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#f9abff",
+                    "secondary-fixed-dim": "#44d8f1",
+                    "secondary-container": "#58e6ff",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed-dim": "#ffb2be",
+                    "surface-container-low": "#f3f4f5",
+                    "error-container": "#ffdad6",
+                    "outline": "#8f6f73",
+                    "on-tertiary-fixed-variant": "#7b008f",
+                    "on-primary-fixed-variant": "#900038",
+                    "on-error": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "tertiary": "#9721ac",
+                    "surface-tint": "#bc004b",
+                    "secondary-fixed": "#a1efff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#e2165f",
+                    "inverse-primary": "#ffb2be",
+                    "on-tertiary-fixed": "#35003f",
+                    "on-secondary-container": "#006573",
+                    "on-tertiary-container": "#fffbff",
+                    "on-primary-fixed": "#400014",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed": "#ffd6fe",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary": "#006876",
+                    "on-secondary-fixed": "#001f25",
+                    "inverse-surface": "#2e3132",
+                    "outline-variant": "#e4bdc2",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "tertiary-container": "#b441c7",
+                    "on-surface": "#191c1d",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004e59",
+                    "surface-dim": "#d9dadb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "base": "8px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "xl": "80px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "label-mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-mono": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #ffffff;
+            color: #191c1d;
+            -webkit-font-smoothing: antialiased;
+        }
+        .lumina-card {
+            background: #ffffff;
+            border: 1px solid #f9e2e6;
+            box-shadow: 0 4px 20px -4px rgba(184, 0, 73, 0.05);
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #b80049;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(184, 0, 73, 0.3);
+            border: 2px solid white;
+        }
+        .custom-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #b80049;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(184, 0, 73, 0.3);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #b80049;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(20px);
+        }
+        .toggle-dot {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface bg-white">
+<!-- TopAppBar -->
+<header class="bg-white/80 backdrop-blur-xl text-primary flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-40 border-b border-primary-fixed">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined scale-95 active:opacity-80 transition-all hover:bg-primary-fixed/30 p-2 rounded-full">menu</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Nexus AI</h1>
+</div>
+<button class="material-symbols-outlined scale-95 active:opacity-80 transition-all hover:bg-primary-fixed/30 p-2 rounded-full">settings_suggest</button>
+</header>
+<!-- Main Content Area -->
+<main class="pt-24 pb-32 px-margin-mobile max-w-[600px] mx-auto min-h-screen">
+<!-- Account Section -->
+<section class="mb-md">
+<h2 class="font-label-mono text-[11px] text-outline uppercase tracking-widest mb-base px-1">Account</h2>
+<div class="lumina-card rounded-xl p-md flex items-center gap-md">
+<div class="relative">
+<img alt="User Profile" class="w-16 h-16 rounded-full object-cover border-2 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQDOrVyl3j7NUk4Zx9dmT7UZnPdNVUj-Zue_UjOZcHBOdauVeIhaHHbah7NZ2WgwTG_Y4feFKjSc1Aac_CBTISq851M3RprwofbCRtjzOnjekexCIp0j93s8pb1TOZGdDO1UVZ6ReaBJkJtpz66XG-XKllZDiPawNjjMWloTxAx4CK2Np11C_25jMHf1pv3WUU7ZZoqs0JIqvcPNPinjuxT2BY7_9FT1LC15W4puFO5wDiRYuEfiqpd10pfIxQqNO7OAYSJoY13DQ"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary rounded-full border-2 border-white"></div>
+</div>
+<div class="flex-1">
+<p class="font-headline-md text-body-lg font-semibold text-on-surface">Alex Chen</p>
+<p class="font-body-sm text-on-surface-variant">alex.chen@nexusai.io</p>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors">edit</button>
+</div>
+</section>
+<!-- AI Configuration Section -->
+<section class="mb-md">
+<h2 class="font-label-mono text-[11px] text-outline uppercase tracking-widest mb-base px-1">AI Configuration</h2>
+<div class="lumina-card rounded-xl p-md space-y-md">
+<!-- Model Selection -->
+<div class="space-y-sm">
+<label class="font-label-mono text-[11px] text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                        PREFERRED MODEL
+                    </label>
+<div class="grid grid-cols-2 gap-sm">
+<button class="flex items-center justify-between p-sm rounded-lg bg-primary-fixed/40 border border-primary/40 text-primary">
+<span class="font-body-sm font-semibold">GPT-4 Turbo</span>
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-sm rounded-lg bg-surface-container-low border border-transparent text-on-surface-variant hover:bg-primary-fixed/20 transition-all">
+<span class="font-body-sm">Claude 3.5</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Temperature Slider -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-mono text-[11px] text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">thermostat</span>
+                            CREATIVITY (TEMP)
+                        </label>
+<span class="text-primary font-label-mono" id="temp-value">0.7</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-high rounded-full appearance-none cursor-pointer custom-slider" max="1" min="0" oninput="document.getElementById('temp-value').innerText = this.value" step="0.1" type="range" value="0.7"/>
+<div class="flex justify-between font-label-mono text-[10px] text-outline pt-1">
+<span>PRECISE</span>
+<span>BALANCED</span>
+<span>CREATIVE</span>
+</div>
+</div>
+<!-- Context Window -->
+<div class="flex items-center justify-between py-xs">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">history_edu</span>
+<div>
+<p class="font-body-md font-medium">Extended Context</p>
+<p class="font-body-sm text-outline">Up to 128k tokens</p>
+</div>
+</div>
+<div class="relative inline-block w-11 align-middle select-none">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white appearance-none cursor-pointer transition-transform duration-200 ease-in border-0 z-10 top-[2px] left-[2px]" id="toggle-context" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200 ease-in" for="toggle-context">
+<span class="toggle-dot"></span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Appearance Section -->
+<section class="mb-md">
+<h2 class="font-label-mono text-[11px] text-outline uppercase tracking-widest mb-base px-1">Appearance</h2>
+<div class="lumina-card rounded-xl overflow-hidden divide-y divide-primary-fixed/30">
+<!-- Dark Mode -->
+<div class="flex items-center justify-between p-md hover:bg-primary-fixed/10 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">light_mode</span>
+<p class="font-body-md font-medium">Dark Appearance</p>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-0 appearance-none cursor-pointer transition-transform duration-200 ease-in z-10 top-[2px] left-[2px]" id="dark-toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-200 ease-in" for="dark-toggle"></label>
+</div>
+</div>
+<!-- Font Size -->
+<div class="flex items-center justify-between p-md hover:bg-primary-fixed/10 transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">format_size</span>
+<p class="font-body-md font-medium">Font Size</p>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="font-body-sm font-semibold">Medium</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Glassmorphism Intensity -->
+<div class="flex items-center justify-between p-md hover:bg-primary-fixed/10 transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline">blur_on</span>
+<p class="font-body-md font-medium">Glass Effects</p>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="font-body-sm font-semibold">Standard</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Security & Danger Zone -->
+<section class="mb-lg">
+<div class="lumina-card rounded-xl overflow-hidden divide-y divide-primary-fixed/30">
+<div class="flex items-center justify-between p-md hover:bg-primary-fixed/10 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">lock</span>
+<p class="font-body-md font-medium">Privacy &amp; Data</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-md hover:bg-error/5 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md text-error">
+<span class="material-symbols-outlined">logout</span>
+<p class="font-body-md font-medium">Sign Out</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-8 px-4 bg-white/95 backdrop-blur-2xl border-t border-primary-fixed/50 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-mono text-[10px]">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-mono text-[10px]">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-fixed/50 text-primary rounded-xl px-4 py-1 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-mono text-[10px] font-bold">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for the model toggle buttons
+        const modelButtons = document.querySelectorAll('section:nth-child(2) .grid button');
+        modelButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modelButtons.forEach(b => {
+                    b.classList.remove('bg-primary-fixed/40', 'border-primary/40', 'text-primary');
+                    b.classList.add('bg-surface-container-low', 'border-transparent', 'text-on-surface-variant');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if (icon) {
+                        icon.innerText = 'chevron_right';
+                        icon.classList.remove('font-bold');
+                    }
+                    b.querySelector('.font-body-sm').classList.remove('font-semibold');
+                });
+                btn.classList.add('bg-primary-fixed/40', 'border-primary/40', 'text-primary');
+                btn.classList.remove('bg-surface-container-low', 'border-transparent', 'text-on-surface-variant');
+                const checkIcon = btn.querySelector('.material-symbols-outlined');
+                checkIcon.innerText = 'check_circle';
+                btn.querySelector('.font-body-sm').classList.add('font-semibold');
+            });
+        });
+
+        // Simple vibration/feedback simulator for toggles
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', () => {
+                toggle.parentElement.classList.add('scale-105');
+                setTimeout(() => toggle.parentElement.classList.remove('scale-105'), 100);
+            });
+        });
+    </script>
+</body></html>
